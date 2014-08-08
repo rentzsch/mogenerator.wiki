@@ -1,5 +1,3 @@
-# Using enums as types
-
 If you want to use a `enum` type for one of your scalar attribute (instead of using `uint8_t` or any other scalar type internally used by CoreData):
 
 ## Declare your enum in a header file.
@@ -30,4 +28,4 @@ Add the `attributeValueScalarType` key in your Attribute's userInfo and git it t
 
 ---
 
-See also [[Core-Data-User-Info-Keys]]
+See also [[Core Data User Info Keys]]
