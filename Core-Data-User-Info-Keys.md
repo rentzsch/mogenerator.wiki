@@ -3,14 +3,19 @@ Mogenerator uses the Core Data model's User Info key-value pairs to apply specia
 ![](https://raw.githubusercontent.com/alexdunn/storage/master/mogenerator_key_value_example.png)
 
 ## Entity Key-Value Pairs
-| Key                              | Description | Values           |
+| Key                              | Description                | Values            |
 | -------------------------------- | -------------------------- | :----------------:|
-| `mogenerator.customBaseClass`    | By default, classes are generated as subclasses of `NSManagedObject`.  Set this key to have your Core Data entity's superclass set to your specified class.       | The name of your class, such as `MyCustomNSManagedObject`        |
+| `mogenerator.customBaseClass`    | By default, classes are generated as subclasses of `NSManagedObject`.  Set this key to have your Core Data entity's superclass set to your specified class. | The name of your class, such as `MyCustomNSManagedObject` |
+| `additionalHeaderFileName`       | If you set this key, a `#import` directive will be added to the machine-generated file to import this file. This is especially useful when you use `attributeValueScalarType` to a custom `enum` value and you have to `#import` the file where the `enum` is defined. | The exact name of the file to `#import` (including the `.h` extension) |
 
 ## Attribute Key-Value Pairs
-| Key                         | Description                 | Values           |
+| Key                         | Description                 | Values                      |
 | --------------------------- |:---------------------------:| --------------------------- |
-| `mogenerator.readonly`      | Make this generated `@property` `readonly` | `YES`, `NO`       |
+| `mogenerator.readonly`      | Make this generated `@property` `readonly` | `YES`, `NO` |
+| `attributeTransformableProtocols` | … | … |
+| `attributeValueClassName`   | By default, the class used for each object attribute is the class matching the one defined in the xcdatamodel. Set this key to force to use a custom class instead. (obsolete?) | … |
+| `attributeValueScalarType`  | By default, the type used for each scalar attribute is the type matching the one defined in the xcdatamodel, like `uint16_t` or `double`, etc. Set this key to force to use a custom type instead. This is especially useful when you use a `typedef`'d `enum` and want to have an attribute using this `enum` to be typed correctly (instead of being typed by the type used internally in your CoreData model and have to cast it each time you use it). _Note: You may also need to specify the key for `additionalHeaderFileName` in your Entity's UserInfo so that the file where the enum is defined gets `#imported`._ | The name of the typedef'd enum. |
 
 ### Note
+
 There may be more valid key-value pairs that aren't documented here.  
