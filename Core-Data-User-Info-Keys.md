@@ -13,8 +13,8 @@ Mogenerator uses the Core Data model's User Info key-value pairs to apply specia
 | --------------------------- |:---------------------------:| --------------------------- |
 | `mogenerator.readonly`      | Make this generated `@property` `readonly` | `YES`, `NO` |
 | `attributeTransformableProtocols` | … | … |
-| `attributeValueClassName`   | By default, the class used for each object attribute is the class matching the one defined in the xcdatamodel. Set this key to force to use a custom class instead. (obsolete?) | … |
-| `attributeValueScalarType`  | By default, the type used for each scalar attribute is the type matching the one defined in the xcdatamodel, like `uint16_t` or `double`, etc. Set this key to force to use a custom type instead. This is especially useful when you use a `typedef`'d `enum` and want to have an attribute using this `enum` to be typed correctly (instead of being typed by the type used internally in your CoreData model and have to cast it each time you use it). _Note: You may also need to specify the key for `additionalHeaderFileName` in your Entity's UserInfo so that the file where the enum is defined gets `#imported`._ | The name of the typedef'd enum. |
+| `attributeValueClassName`   | By default, the class used for each object attribute is the class matching the one defined in the xcdatamodel. Set this key to force to use a custom class instead. | The name of the custom class |
+| `attributeValueScalarType`  | Set this key to force to use a custom type for scalars. This is especially useful when you use a `typedef`'d `enum` and want your attribute to use this `enum` instead of being typed `uint16_t` or `uint8_t` (or whatever the type used internally in your CoreData model). _Note: You may also need to specify the key for `additionalHeaderFileName` in your Entity's UserInfo so that the file where the enum is defined gets `#imported`._ | The name of the typedef'd enum. |
 
 ### Note
 
