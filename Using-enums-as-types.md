@@ -24,7 +24,7 @@ Add the `additionalHeaderFileName` key in your Entity's UserInfo and give it tha
 
 ## Specify the type of your attribute
 
-Add the `attributeValueScalarType` key in your Attribute's userInfo and git it the enum name (`Gender`) as value.
+Add the `attributeValueScalarType` key in your Attribute's userInfo and give it the enum name (`Gender`) as value.
 
 ---
 
