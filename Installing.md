@@ -19,3 +19,7 @@ your own use:
 ```
 
 [source](https://github.com/rentzsch/mogenerator/issues/91#issuecomment-4015260)
+
+Note: from 1.26 version templates are now built in the binary, so this caveats do not apply.
+
+Current templates can still be found https://github.com/rentzsch/mogenerator/tree/master/templates.
