@@ -8,7 +8,7 @@ In ObjC:
 typedef NS_ENUM(uint16_t, Gender) {
   GenderMale,
   GenderFemale
-}
+};
 ```
 
 Or in Swift:
