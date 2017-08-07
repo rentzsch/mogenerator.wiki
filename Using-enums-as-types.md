@@ -20,11 +20,11 @@ enum Gender : UInt16 {
 
 ## Specify the header file to import
 
-Add the `additionalHeaderFileName` key in your Entity's UserInfo and give it that file name (`MyEnum.h`) as value.
+Add the `additionalHeaderFileName` key in your **Entity**'s UserInfo and give it that file name (`MyEnum.h`) as value.
 
 ## Specify the type of your attribute
 
-Add the `attributeValueScalarType` key in your Attribute's userInfo and give it the enum name (`Gender`) as value.
+Add the `attributeValueScalarType` key in your **Attribute**'s userInfo and give it the enum name (`Gender`) as value.
 
 ---
 
