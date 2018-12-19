@@ -12,7 +12,7 @@ Code is grouped as follows:
     * `MOGeneratorApp`, the core of `mogenerator`'s operations
     * Numerous categories on Core Data classes (see below under "template variables" for a discussion of these).
 * `momcom`: A collection of classes implementing a Core Data model compiler. Used by `mogenerator` to compile a data model into an `NSManagedObjectModel`. Derived from [this repo](https://github.com/atomicbird/momcom).
-* `MiscMerge`: Template engine used to process template source code files. This comes from Don Yactman and Carl Lindberg's old MiscKit project, and can now also be found in [thisrepo](https://github.com/rentzsch/MiscMerge).
+* `MiscMerge`: Template engine used to process template source code files. This comes from Don Yactman and Carl Lindberg's old MiscKit project, and can now also be found in [this repo](https://github.com/rentzsch/MiscMerge).
 * `ponso`: No longer used.
 * `ddcli`: Dave Dribin's [ddcli](https://www.dribin.org/dave/software/ddcli/api/), which is used to parse command line arguments.
 
