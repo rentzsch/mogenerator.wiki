@@ -1,0 +1,1 @@
+- `master` branch [build+tests must be passing](https://travis-ci.org/rentzsch/mogenerator)
