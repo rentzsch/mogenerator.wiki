@@ -81,14 +81,14 @@ Fork <https://github.com/Homebrew/homebrew-core>
     mac$ brew edit mogenerator
     # update the url and sha256 fields
     mac$ brew tests
-    mac$ brew unlink mogenerator
+    mac$ brew uninstall --force mogenerator
     mac$ brew install --build-from-source mogenerator
     mac$ brew test mogenerator
     mac$ brew audit --strict mogenerator
     mac$ git add Formula/mogenerator.rb
     mac$ git commit -m "mogenerator $VERSION"
     mac$ git push --set-upstream <YOUR_USERNAME> mogenerator-$VERSION
-    mac$ brew unlink mogenerator
+    mac$ brew uninstall --force mogenerator
     mac$ git checkout master
     mac$ brew install mogenerator
     
@@ -97,7 +97,7 @@ Goto <https://github.com/Homebrew/homebrew-core> and create a Pull Request. Wait
 After the Pull Request is accepted:
 
 - Delete your homebrew-core fork
-- `brew update && brew upgrade mogenerator`
+- `brew update && brew uninstall --force mogenerator && brew install mogenerator`
 
 ### Update the Pretty Homepage
 
