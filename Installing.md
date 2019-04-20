@@ -1,4 +1,4 @@
-You can build `mogenerator` using Xcode but the most convenient way is to install with [Homebrew](http://mxcl.github.com/homebrew):
+You can build `mogenerator` using Xcode but the most convenient way is to install with [Homebrew](https://brew.sh):
 
 ```
 $ brew install mogenerator
