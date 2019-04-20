@@ -24,6 +24,5 @@ Some benefits include:
 ### Useful Pages
 
 * [Installing](https://github.com/rentzsch/mogenerator/wiki/Installing)
-* [Using in XCode 3](https://github.com/rentzsch/mogenerator/wiki/XCode-3)
+* [Using `mogenerator`](https://github.com/rentzsch/mogenerator/wiki/Using-mogenerator)
 * [Core Data User Info Keys](https://github.com/rentzsch/mogenerator/wiki/Core-Data-User-Info-Keys)
-* [Using Command Line](https://github.com/rentzsch/mogenerator/wiki/Using-in-the-Command-Line) (Suggested method for XCode 4)
