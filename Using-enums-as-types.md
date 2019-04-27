@@ -5,16 +5,19 @@ If you want to use a `enum` type for one of your scalar attribute (instead of us
 In ObjC:
 ```
 // MyEnum.h
-typedef NS_ENUM(uint16_t, Gender) {
-  GenderMale,
-  GenderFemale
-};
+typedef NS_ENUM(uint16_t, EventType) {
+  Party,
+  Concert,
+  TradeShow
+  };
 ```
 
 Or in Swift:
 ```
-enum Gender : UInt16 {
-  case Male, Female
+@objc enum EventType : UInt16 {
+  case party
+  case concert
+  case tradeShow
 }
 ```
 
@@ -24,7 +27,7 @@ Add the `additionalHeaderFileName` key in your **Entity**'s UserInfo and give it
 
 ## Specify the type of your attribute
 
-Add the `attributeValueScalarType` key in your **Attribute**'s userInfo and give it the enum name (`Gender`) as value.
+Add the `attributeValueScalarType` key in your **Attribute**'s userInfo and give it the enum name (`EventType`) as value.
 
 ---
 

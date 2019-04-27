@@ -1,4 +1,4 @@
-# Using `mogenerator`
+## Overview
 
 `mogenerator` is a command-line tool which generally requires a few arguments to produce useful results. In most cases your `mogenerator` command will be something like
 
@@ -8,7 +8,13 @@ Swift users would also want to add `--swift`:
 
     mogenerator --swift --model [PATH TO MODEL] --output-dir [OUTPUT PATH]
 
-However there are many other possibilties.
+However there are many other possibilties. The full set of arguments can be found below.
+
+Keep in mind that although `mogenerator` generates source code files, it doesn't automatically add them to your Xcode project. You'll need to do that after generating the files.
+
+You should run `mogenerator` any time you change your data model. Not all data model changes will cause changes in generated code. For example, adding a new attribute would mean adding a new property in generated code. Adding an index to an attribute, however, would have no effect on your subclass code. If you're not sure, go ahead and re-run `mogenerator` to be safe.
+
+## Complete Lisf of Arguments
 
 | Argument |Description |
 |---|---|
@@ -32,5 +38,6 @@ However there are many other possibilties.
 | `--version` | Display `mogenerator` version and exit |
 | `--help`, `-h` (or no arguments) | Print help, including a list of possible arguments. |
 
+## Historical note
 
 Older versions of `mogenerator` included an Xcode extension to generate code called "Xmo'd". This was based on an old Xcode extension system that stopped working several years ago.

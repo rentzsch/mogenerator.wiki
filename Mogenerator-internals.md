@@ -1,5 +1,3 @@
-# `mogenerator` internals
-
 A quick introduction and reference for anyone who wants to hack on `mogenerator` itself.
 
 ## Overview
@@ -18,15 +16,26 @@ Code is grouped as follows:
 
 ## Command line arguments
 
-Arguments are processed by `ddcli`. This happens in `main`, which is a single line that calls `DDCliAppRunWithClass`.
+Arguments are processed by `ddcli`. This happens in `main`, which is a single line that calls `DDCliAppRunWithClass`, passing an instance of `MOGeneratorApp` as the sole argument.
 
 Any new or updated command line arguments should update all of the following:
 
 * Argument names (long and short) plus argument type are listed in `-[MOGeneratorApp application:willParseOptions:]`. "Type" here means the command-line argument type, not the data type. Things like whether the argument requires a value or can stand on its own, for example.
-* Each argument corresponds to an instance variable declared on `MOGeneratorApp`, which in turn is declared in `mogenerator.h`. This is where the data type for the argument is declared. For example the `--model` argument corresponds to the instance variable `NSManagedObjectModel *model`. Mapping from argument to instance var is `ddcli`'s job.
+* Each argument corresponds to an instance variable declared on `MOGeneratorApp`, which in turn is declared in `mogenerator.h`. This is where the data type for the argument is declared.
 * Usage descriptions are found in strings in `-[MOGeneratorApp printUsage]`.
 
 Once arguments have been processed, the main `mogenerator` work is kicked off by a call to `-[MOGeneratorApp application:runWithArguments:]`. Instance variables on `MOGeneratorApp` will have values dereived from command line arguments.
+
+Here's a simple example. The `--output-dir` argument tells `mogenerator` where to write generated source files. The process is as follows.
+
+* The entry point calls `DDCliAppRunWithClass([MOGeneratorApp class])`, which tells `ddcli` to start processing command line arguments.
+* Command line arguments are listed in `-application:willParseOptions:`. This method lists valid arguments. The entry for `--output-dir` looks like this:
+
+        {@"output-dir",         'O',   DDGetoptRequiredArgument},
+
+    This says that the `output-dir` agument has a shorthand version, `-O`, and that it requires a value-- which here is the path use when writing files.
+* `ddcli` assigns the value of the `-output-dir` argument to the `outputDir` attribute of `MOGeneratorApp` (`ddcli` does some argument-name mangling to ensure that the argument name translates to a valid property name), and the directory path can be found by accessing that property. 
+.
 
 ## Template Variables
 
@@ -37,7 +46,7 @@ Most template variables correspond to properties or methods on the relevant Core
 
 Lookups use both built-in Core Data methods and any methods implemented in categories on those classes. Categories with such methods are found in `mogenerator.m`.
 
-There are a lot of extra methods defined in categories of Core Data classes for the sole purpose of providing template variables. One side effect of this is that many methods declared in code are apparently never called-- because the only reference to them is in a template file. Don't remove a category method without checking template files to see if it's used there.
+The project defines many extra methods in categories of Core Data classes in order to provide template variables. A side effect of this is that many methods declared in code are never directly called, but still must be present because they are used in templates. Don't remove a category method without checking template files to see if it's used there.
 
 ### Command line template variables
 
